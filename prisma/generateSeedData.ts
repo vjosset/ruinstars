@@ -9,6 +9,17 @@ import path from 'path'
 
 const prisma = new PrismaClient()
 
+// System accounts whose squads ship with the seed data:
+// - ruinstars: starter/default squads
+// - pve: NPC squads used by the Missions rulebook (matched by userId or userName, same as the rules pages)
+const SEED_USER_IDS = ['ruinstars', 'pve']
+const seedUserFilter = {
+  OR: [
+    { userId: { in: SEED_USER_IDS } },
+    { userName: { in: SEED_USER_IDS } }
+  ]
+}
+
 async function exportCoreData() {
   try {
     // Get data from database
@@ -29,18 +40,14 @@ async function exportCoreData() {
       prisma.gear.findMany({ orderBy: { gearId: 'asc' } }),
       prisma.unitType.findMany({ orderBy: [{ squadTypeId: 'asc' }, { seq: 'asc' }] }),
       prisma.special.findMany({ orderBy: [{scope: 'asc'}, {code: 'asc' }]}),
-      prisma.user.findMany({ where: { userId: 'ruinstars' }}),
+      prisma.user.findMany({ where: seedUserFilter }),
       prisma.squad.findMany({
-        where: { userId: 'ruinstars' },
-        orderBy: { seq: 'asc' }
+        where: { user: seedUserFilter },
+        orderBy: [{ userId: 'asc' }, { seq: 'asc' }]
       }),
       prisma.unit.findMany({
-        where: {
-          squad: {
-            userId: 'ruinstars'
-          }
-        },
-        orderBy: { seq: 'asc' }
+        where: { squad: { user: seedUserFilter } },
+        orderBy: [{ squadId: 'asc' }, { seq: 'asc' }]
       })
     ])
 
