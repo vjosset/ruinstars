@@ -181,11 +181,10 @@ async function runSeed(seed: any) {
         password: 'NoCantLogInGetOutOfhere'
       },
       where: {
-        userId: {
-          in: [
-            'ruinstars'
-          ]
-        }
+        OR: [
+          { userId: { in: ['ruinstars', 'pve'] } },
+          { userName: { in: ['ruinstars', 'pve'] } }
+        ]
       }
     }
   )
