@@ -2,6 +2,7 @@ import { getAuthSession } from '@/lib/auth'
 import { NextResponse, userAgent } from 'next/server'
 import { prisma } from '@/src/lib/prisma'
 import { headers, cookies } from 'next/headers'
+import { isbot } from 'isbot'
 
 const VISIT_COOKIE = 'rs_visit'
 const VISIT_TTL_SECONDS = 30 * 60 // 30-minute inactivity window
@@ -12,6 +13,14 @@ const VISITOR_TTL_SECONDS = 400 * 24 * 60 * 60 // 400 days — persistent visito
 // Allow only POST requests
 export async function POST(req: Request) {
   try {
+    // Crawlers that execute JS still reach this endpoint after rendering a page.
+    // Acknowledge without recording (and without minting visit cookies) so they
+    // can crawl freely without inflating visit metrics.
+    const ua = userAgent(req).ua
+    if (isbot(ua)) {
+      return new NextResponse(null, { status: 204 })
+    }
+
     const body = await req.json()
     const session = await getAuthSession()
     const userId = session?.user.userId ?? '[anon]'
@@ -33,7 +42,7 @@ export async function POST(req: Request) {
         url: (body.u ?? '').substring(0, 500),
         sessionType: (body.s ?? '').substring(0, 50),
         referrer: (body.r ?? '').substring(0, 500),
-        userAgent: userAgent(req).ua,
+        userAgent: ua,
         userIp: userIp,
         userId: userId,
         visitId: visitId,
