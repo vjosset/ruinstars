@@ -83,20 +83,28 @@ export default function AdminTools() {
       </table>
 
       <SectionTitle>Stats</SectionTitle>
-      <table className="w-full">
+      {/* Fixed layout: Date gets a set width, the four stat columns split the rest equally */}
+      <table className="w-full table-fixed tabular-nums">
+        <colgroup>
+          <col className="w-28" />
+          <col />
+          <col />
+          <col />
+          <col />
+        </colgroup>
         <thead>
           <tr className="font-bold">
             <td>Date</td>
-            <td className="text-right">U</td>
-            <td className="text-right">D</td>
-            <td className="text-right">S</td>
-            <td className="text-right">V</td>
+            <td className="text-right" title="Users (logged in + anonymous)">U</td>
+            <td className="text-right" title="Downloads">D</td>
+            <td className="text-right" title="Signups">S</td>
+            <td className="text-right" title="Views">V</td>
           </tr>
         </thead>
         <tbody>
           {stats.dailyStats.map((dat: any) => (
-            <tr key={`dailyStats_${dat.date}`}>
-              <td>{dat.date}</td>
+            <tr key={`dailyStats_${dat.date}`} className="hover:bg-card">
+              <td className="whitespace-nowrap">{dat.date}</td>
               <td className="text-right">
                 {(dat.uniqueLoggedInUsers > 0 ) &&
                   (
