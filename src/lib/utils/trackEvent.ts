@@ -39,6 +39,8 @@ export async function trackEvent(
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
+      // Lets the request finish even if the click navigates away from the page
+      keepalive: true,
     })
   } catch (err) {
     console.error('trackEvent() failed:', err)

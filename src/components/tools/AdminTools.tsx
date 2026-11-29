@@ -87,9 +87,10 @@ export default function AdminTools() {
         <thead>
           <tr className="font-bold">
             <td>Date</td>
-            <td className="text-right">Users</td>
-            <td className="text-right">Signups</td>
-            <td className="text-right">Views</td>
+            <td className="text-right">U</td>
+            <td className="text-right">D</td>
+            <td className="text-right">S</td>
+            <td className="text-right">V</td>
           </tr>
         </thead>
         <tbody>
@@ -113,6 +114,7 @@ export default function AdminTools() {
                 }
                 {(dat.uniqueAnonymousUsers ?? 0).toLocaleString()}
               </td>
+              <td className="text-right">{(dat.downloads ?? 0).toLocaleString()}</td>
               <td className="text-right">
                 {dat.signups > 0 ? (
                   <button

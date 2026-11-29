@@ -21,6 +21,7 @@ export async function GET() {
     dailyStats: Array<{
       date: string
       views: number
+      downloads: number
       visits: number
       signups: number
       uniqueUsers: number
@@ -85,7 +86,7 @@ export async function GET() {
           notIn: excludedUserIds
         }
       },
-      select: { datestamp: true, userId: true, userIp: true, visitorId: true, visitId: true }
+      select: { datestamp: true, eventType: true, userId: true, userIp: true, visitorId: true, visitId: true }
     }),
     prisma.webEvent.groupBy({
       by: ['visitorId'],
@@ -111,6 +112,7 @@ export async function GET() {
 
   // Group into { 'YYYY-MM-DD': count }
   const pageViewsPerDay: Record<string, number> = {}
+  const downloadsPerDay: Record<string, number> = {}
   const visitorsPerDay = new Map<string, Set<string>>()
   const loggedInVisitorsPerDay = new Map<string, Set<string>>()
   const loggedInUserIdsPerDay = new Map<string, Set<string>>()
@@ -118,7 +120,9 @@ export async function GET() {
 
   for (const e of pageViews) {
     const date = toLocalIsoDate(e.datestamp)
-    pageViewsPerDay[date] = (pageViewsPerDay[date] || 0) + 1
+    // Only 'page' events are views; downloads, portrait uploads etc. share the table
+    if (e.eventType === 'page') pageViewsPerDay[date] = (pageViewsPerDay[date] || 0) + 1
+    else if (e.eventType === 'download') downloadsPerDay[date] = (downloadsPerDay[date] || 0) + 1
 
     // visitorId is null only for events predating the rs_visitor cookie; fall back
     // to the IP so those rows still count as a single visitor rather than dropping out
@@ -177,6 +181,7 @@ export async function GET() {
     return {
       date,
       views: pageViewsPerDay[date] || 0,
+      downloads: downloadsPerDay[date] || 0,
       visits: visitsPerDay.get(date)?.size ?? 0,
       signups: signupsPerDay[date] || 0,
       uniqueUsers: visitors,

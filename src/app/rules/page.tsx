@@ -1,6 +1,7 @@
 import { GAME } from '@/lib/config/game_config'
 import { generatePageMetadata } from '@/lib/utils/generateMetadata'
 import Link from 'next/link'
+import { DownloadLink } from '@/components/nav/Links'
 import { IconType } from 'react-icons'
 import { BsBox, BsHexagon, BsFilePdf, BsMap, BsPersonVcard, BsRulers } from 'react-icons/bs'
 import { FiDownload, FiExternalLink } from 'react-icons/fi'
@@ -89,10 +90,11 @@ export default async function Rules() {
             </em>
             <div className="space-y-1 ml-2">
               {RULE_BOOKS.map((book) => (
-                <Link
+                <DownloadLink
                   key={book.num}
                   href={book.href}
                   target="_blank"
+                  category="rulebook"
                   className={`relative flex items-center gap-3 bg-card border rounded px-3 py-3 transition-colors group ${book.highlight ? 'border-main' : 'border-border hover:border-main'}`}
                 >
                   <span className="font-stat text-sm w-6 shrink-0 text-center">{book.num}</span>
@@ -107,7 +109,7 @@ export default async function Rules() {
                     </span>
                   )}
                   <FiDownload className="text-muted shrink-0 group-hover:text-main transition-colors" />
-                </Link>
+                </DownloadLink>
               ))}
             </div>
           </div>
@@ -120,10 +122,11 @@ export default async function Rules() {
             </em>
             <div className="border border-border rounded divide-y divide-border ml-2">
               {QUICK_REFS.map((item) => (
-                <Link
+                <DownloadLink
                   key={item.title}
                   href={item.href}
                   target="_blank"
+                  category="quickref"
                   className="flex items-center gap-3 px-3 py-2.5 hover:text-main transition-colors group"
                 >
                   <item.icon className="shrink-0" />
@@ -134,7 +137,7 @@ export default async function Rules() {
                     )}
                   </div>
                   <FiDownload className="text-muted shrink-0 group-hover:text-main transition-colors" />
-                </Link>
+                </DownloadLink>
               ))}
             </div>
           </div>
@@ -147,10 +150,11 @@ export default async function Rules() {
             </em>
             <div className="border border-border rounded divide-y divide-border ml-2">
               {PVE_CAMPAIGNS.map((item) => (
-                <Link
+                <DownloadLink
                   key={item.title}
                   href={item.href}
                   target="_blank"
+                  category="campaign"
                   className="flex items-center gap-3 px-3 py-2.5 hover:text-main transition-colors group"
                 >
                   <item.icon className="shrink-0" />
@@ -159,7 +163,7 @@ export default async function Rules() {
                     <div className="text-sm font-main normal-case text-muted">{item.desc}</div>
                   </div>
                   <FiDownload className="text-muted shrink-0 group-hover:text-main transition-colors" />
-                </Link>
+                </DownloadLink>
               ))}
             </div>
           </div>
@@ -172,16 +176,17 @@ export default async function Rules() {
             </em>
             <div className="border border-border rounded divide-y divide-border ml-2">
               {TOOLS.map((item) => (
-                <Link
+                <DownloadLink
                   key={item.title}
                   href={item.href}
                   target="_blank"
+                  category="tool"
                   className="flex items-center gap-3 px-3 py-2.5 hover:text-main transition-colors group"
                 >
                   <item.icon className="shrink-0" />
                   <span className="flex-1 font-heading uppercase">{item.title}</span>
                   <FiDownload className="text-muted shrink-0 group-hover:text-main transition-colors" />
-                </Link>
+                </DownloadLink>
               ))}
             </div>
           </div>
@@ -194,16 +199,17 @@ export default async function Rules() {
             </em>
             <div className="border border-border rounded divide-y divide-border ml-2">
               {BATTLEFIELDS.map((item) => (
-                <Link
+                <DownloadLink
                   key={item.title}
                   href={item.href}
                   target="_blank"
+                  category="battlefield"
                   className="flex items-center gap-3 px-3 py-2.5 hover:text-main transition-colors group"
                 >
                   <item.icon className="shrink-0" />
                   <span className="flex-1 font-heading uppercase">{item.title}</span>
                   <FiDownload className="text-muted shrink-0 group-hover:text-main transition-colors" />
-                </Link>
+                </DownloadLink>
               ))}
             </div>
           </div>
