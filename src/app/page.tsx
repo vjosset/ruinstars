@@ -67,11 +67,6 @@ export default async function Home() {
         <RulesIntro showTitle={false} />
       </div>
 
-      {/* Random Spotlight */}
-      {spotlight && (
-        <SquadSpotlightSection initialSquad={spotlight.toPlain()} />
-      )}
-
       {/* SquadTypes List */}
       <div className="px-2 py-8 max-w-7xl mx-auto">
         <h2 className="text-center text-main font-title mb-4">Factions</h2>
@@ -87,6 +82,11 @@ export default async function Home() {
         ))}
         <Link href="/blog">More blogs &rarr;</Link>
       </div>
+
+      {/* Random Spotlight */}
+      {spotlight && (
+        <SquadSpotlightSection initialSquad={spotlight.toPlain()} />
+      )}
     </>
   )
 }
