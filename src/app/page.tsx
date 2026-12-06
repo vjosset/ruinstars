@@ -27,7 +27,7 @@ export default async function Home() {
       <div
         className="relative m-0 p-0"
         style={{
-          backgroundImage: 'url(\'/img/squadtypes/CWB.webp\')',
+          backgroundImage: 'url(\'/img/squadTypes/CWB.webp\')',
           backgroundPosition: 'center top',
           WebkitBackgroundSize: 'cover',
           MozBackgroundSize: 'cover',
