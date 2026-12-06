@@ -27,7 +27,7 @@ export default async function Home() {
       <div
         className="relative m-0 p-0"
         style={{
-          backgroundImage: 'url(\'/img/ui/mech02.png\')',
+          backgroundImage: 'url(\'/img/squadtypes/CWB.webp\')',
           backgroundPosition: 'center top',
           WebkitBackgroundSize: 'cover',
           MozBackgroundSize: 'cover',
@@ -36,12 +36,12 @@ export default async function Home() {
         {/* Add an overlay div for the gradient */}
         <div className="absolute inset-0" 
           style={{
-            background: 'linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 1))',
+            background: 'linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 1))',
             pointerEvents: 'none',
           }}
         />
         
-        <div className="relative pt-48">
+        <div className="relative pt-32">
           <div className="flex items-center justify-center gap-4 max-w-lg mx-auto">
             {/*<div className="h-12 w-12 mb-2 rounded-2xl glowbox">
               <img className="h-12 w-12" src="/icons/icon-big.png" />
