@@ -8,13 +8,11 @@ export async function POST(req: Request) {
   if (!session?.user) return new NextResponse('Unauthorized', { status: 401 })
 
   // Get the request payload
-  const data = await req.json()
+  const { squadName, squadTypeId } = await req.json()
 
-  // Force the squad to belong to current user
-  data.userId = session.user.userId
-
-  // Create the squad
-  const squad = await SquadService.createSquad(data)
+  // Create the squad for the current user. Never pass the raw body through: it could set
+  // isSpotlight, eloRating, etc.
+  const squad = await SquadService.createSquad({ squadName, squadTypeId, userId: session.user.userId })
 
   return NextResponse.json(squad)
 }

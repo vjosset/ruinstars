@@ -1,5 +1,6 @@
 import { generateId } from '@/lib/id'
 import { prisma } from '@/lib/prisma'
+import { getRateLimitIp, isRateLimited } from '@/lib/rateLimit'
 import { SquadService } from '@/services'
 import { hash } from 'bcryptjs'
 import { NextResponse } from 'next/server'
@@ -7,7 +8,7 @@ import { NextResponse } from 'next/server'
 export async function POST(req: Request) {
   const { userName, password } = await req.json()
 
-  if (!userName || !password) {
+  if (!userName || !password || typeof userName !== 'string' || typeof password !== 'string') {
     return new NextResponse('Missing fields', { status: 400 })
   }
 
@@ -22,6 +23,12 @@ export async function POST(req: Request) {
   const existing = await prisma.user.findUnique({ where: { userName } })
   if (existing) {
     return new NextResponse('User already exists', { status: 409 })
+  }
+
+  // Counted only for valid requests, so typos and taken names don't use up the limit
+  const ip = getRateLimitIp(req.headers.get('x-forwarded-for'))
+  if (isRateLimited(`register:${ip}`, 10, 60 * 60 * 1000)) {
+    return new NextResponse('Too many sign-ups. Please try again later.', { status: 429 })
   }
 
   const hashed = await hash(password, 10)

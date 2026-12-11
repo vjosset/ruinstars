@@ -3,14 +3,13 @@ export const runtime = 'nodejs'
 import { getAuthSession } from '@/lib/auth'
 import { GAME } from '@/lib/config/game_config'
 import { prisma } from '@/lib/prisma'
-import { resizeImage, saveImage } from '@/lib/utils/imageProcessing'
+import { isUploadTooLarge, MAX_FILE_SIZE, resizeImage, saveImage } from '@/lib/utils/imageProcessing'
 import { sanitizeFileName } from '@/lib/utils/utils'
 import { SquadService, UnitService } from '@/services'
 import fs from 'fs/promises'
 import { NextRequest, NextResponse, userAgent } from 'next/server'
 import path from 'path'
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024 // 10MB
 const uploadDir = process.env.UPLOADS_DIR!
 
 export async function GET(
@@ -61,6 +60,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ uni
     // Validate user - Must be logged in
     const session = await getAuthSession()
     if (!session?.user) return new NextResponse('Unauthorized', { status: 401 })
+
+    // Reject oversized uploads before reading them
+    if (isUploadTooLarge(req)) {
+      return NextResponse.json({ error: 'File too large' }, { status: 413 })
+    }
 
     // Parse form data
     const formData = await req.formData()
@@ -116,7 +120,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ uni
     return NextResponse.json(updatedUnit, { status: 200 })
   } catch (err) {
     // Something went wrong
-    return NextResponse.json({ error: 'Upload failed', details: String(err) }, { status: 500 })
+    console.error('Portrait upload failed:', err)
+    return NextResponse.json({ error: 'Upload failed' }, { status: 500 })
   }
 }
 
@@ -140,6 +145,6 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ u
     return new NextResponse(null, { status: 204 })
   } catch (err) {
     console.log('Portrait delete failed for unit:', err)
-    return NextResponse.json({ error: 'Delete failed', details: String(err) }, { status: 500 })
+    return NextResponse.json({ error: 'Delete failed' }, { status: 500 })
   }
 }

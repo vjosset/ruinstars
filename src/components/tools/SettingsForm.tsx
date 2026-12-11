@@ -2,7 +2,7 @@
 
 import { Button, Input, Modal, SectionTitle } from '@/components/ui'
 import { GAME } from '@/lib/config/game_config'
-import { signOut, useSession } from 'next-auth/react'
+import { signIn, signOut, useSession } from 'next-auth/react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import AppVersion from './AppVersion'
@@ -11,6 +11,7 @@ export default function SettingsForm() {
   const [deferredPrompt, setDeferredPrompt] = useState<Event | null>(null)
   const { data: session } = useSession()
   const [showConfirmLogOut, setShowConfirmLogOut] = useState(false)
+  const [currentPassword, setCurrentPassword] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   
@@ -48,12 +49,19 @@ export default function SettingsForm() {
 
     const res = await fetch(`/api/users/${session?.user?.userName}/password`, {
       method: 'PUT',
-      body: JSON.stringify({ password }),
+      body: JSON.stringify({ currentPassword, password }),
     })
     
     if (res.ok) {
-      toast.success('Password updated')
-      // Optionally reset password fields
+      // The change logs out every existing session, so sign this one back in
+      const login = await signIn('credentials', {
+        userName: session.user.userName,
+        password,
+        redirect: false,
+      })
+      if (login?.ok) toast.success('Password updated')
+      else toast.warning('Password updated. Please log in again.')
+      setCurrentPassword('')
       setPassword('')
       setConfirmPassword('')
     } else if (res.status === 401) {
@@ -128,6 +136,11 @@ export default function SettingsForm() {
             {/* Change Password */}
             <div>
               <SectionTitle>Change Password</SectionTitle>
+              <Input
+                type="password"
+                placeholder="Current password"
+                value={currentPassword}
+                onChange={e => setCurrentPassword(e.target.value)} />
               <Input
                 type="password"
                 placeholder="New password"
