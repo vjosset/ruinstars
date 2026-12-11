@@ -23,8 +23,11 @@ export function DownloadLink({ href, category = '', onClick, ...props }: Downloa
     <Link
       href={href}
       onClick={(e) => {
-        const file = decodeURIComponent(href.split('/').pop() ?? href)
-        trackEvent('download', category, file)
+        // Bots often click links from script (el.click()); only record real user clicks
+        if (e.nativeEvent.isTrusted) {
+          const file = decodeURIComponent(href.split('/').pop() ?? href)
+          trackEvent('download', category, file)
+        }
         onClick?.(e)
       }}
       {...props}
