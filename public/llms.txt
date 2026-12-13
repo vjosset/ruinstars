@@ -74,7 +74,7 @@ Six factions are available, each with distinct playstyles and units:
 | Miniatures | Any | GW only | Any | Any |
 | Solo/Co-op | Yes | Limited | Yes (some) | Yes |
 | PvP | Yes | Yes | Yes | No |
-| Campaign | Yes | Yes | Yes | Yes |
+| Campaign | Yes | No | Yes | Yes |
 | Session length | 45-90 min | 60-120 min | 30-60 min | 60-120 min |
 | Complexity | Medium | Medium-High | Low-Medium | Medium |
 
