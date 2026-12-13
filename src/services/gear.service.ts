@@ -40,9 +40,11 @@ export class GearService {
 
     allGears ??= await this.getAllGears()
 
+    // Copy each gear: applyGearMods edits them in place, and allGears is shared with other units
     unit.gears = gearIds
       .map(gearId => allGears.find(gear => gear.gearId === gearId))
       .filter((gear): gear is Gear => gear !== undefined)
+      .map(gear => new Gear(gear))
     
     unit.weapons = unit.gears.filter(gear => gear.gearType === 'W')
     unit.skills = unit.gears.filter(gear => gear.gearType !== 'W')
