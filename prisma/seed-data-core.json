@@ -1006,14 +1006,14 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 11,
-      "GP": 3,
+      "GP": 4,
       "TYP": "M",
       "ROA": 1,
       "ATT": 2,
       "ACT": null,
       "TO": null,
       "effects": "",
-      "special": "RLT",
+      "special": "2MC RLT",
       "isDefault": false
     },
     {
@@ -1186,7 +1186,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 26,
-      "GP": 5,
+      "GP": 4,
       "TYP": "R",
       "ROA": 1,
       "ATT": 3,
@@ -1240,14 +1240,14 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 28,
-      "GP": 4,
+      "GP": 3,
       "TYP": "R",
       "ROA": 1,
       "ATT": 4,
       "ACT": null,
       "TO": null,
       "effects": "",
-      "special": "",
+      "special": "HVY",
       "isDefault": false
     },
     {
@@ -1546,7 +1546,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 2,
-      "GP": 5,
+      "GP": 4,
       "TYP": "R",
       "ROA": 1,
       "ATT": 3,
@@ -1582,7 +1582,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 16,
-      "GP": 5,
+      "GP": 4,
       "TYP": "R",
       "ROA": 1,
       "ATT": 3,
@@ -1600,7 +1600,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 2,
-      "GP": 4,
+      "GP": 3,
       "TYP": "R",
       "ROA": 1,
       "ATT": 2,
@@ -1654,7 +1654,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 1,
-      "GP": 4,
+      "GP": 3,
       "TYP": "M",
       "ROA": 1,
       "ATT": 3,
@@ -1690,7 +1690,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 2,
-      "GP": 3,
+      "GP": 2,
       "TYP": "R",
       "ROA": 1,
       "ATT": 2,
@@ -1873,11 +1873,11 @@
       "GP": 3,
       "TYP": "R",
       "ROA": 1,
-      "ATT": 2,
+      "ATT": 3,
       "ACT": null,
       "TO": null,
       "effects": "",
-      "special": "AUT1",
+      "special": "",
       "isDefault": false
     },
     {
@@ -2068,7 +2068,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 12,
-      "GP": 4,
+      "GP": 3,
       "TYP": "R",
       "ROA": 1,
       "ATT": 4,
@@ -2086,7 +2086,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 2,
-      "GP": 3,
+      "GP": 2,
       "TYP": "M",
       "ROA": 1,
       "ATT": 2,
@@ -2309,7 +2309,7 @@
       "ACT": null,
       "TO": null,
       "effects": null,
-      "special": "RNG4\" BLS",
+      "special": "RNG6\" BLS",
       "isDefault": false
     },
     {
@@ -3047,7 +3047,7 @@
       "ACT": null,
       "TO": null,
       "effects": "",
-      "special": "RND1 PBK RNG4\"",
+      "special": "RND1 PBK RNG6\"",
       "isDefault": false
     },
     {
@@ -3328,7 +3328,7 @@
       "gearType": "S",
       "gearCategoryId": "SKL",
       "seq": 200,
-      "GP": 2,
+      "GP": 1,
       "TYP": null,
       "ROA": null,
       "ATT": null,
@@ -4696,7 +4696,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 4,
-      "GP": 6,
+      "GP": 5,
       "TYP": "M",
       "ROA": 1,
       "ATT": 3,
@@ -4840,7 +4840,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 16,
-      "GP": 4,
+      "GP": 3,
       "TYP": "R",
       "ROA": 1,
       "ATT": 4,
@@ -5254,7 +5254,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 16,
-      "GP": 5,
+      "GP": 4,
       "TYP": "R",
       "ROA": 1,
       "ATT": 4,
@@ -5470,7 +5470,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 2,
-      "GP": 4,
+      "GP": 3,
       "TYP": "M",
       "ROA": 1,
       "ATT": 3,
@@ -6309,6 +6309,24 @@
       "isDefault": true
     },
     {
+      "gearId": "REL-ARC",
+      "gearName": "Arc Projector*",
+      "description": "",
+      "flavor": null,
+      "gearType": "W",
+      "gearCategoryId": "WEP",
+      "seq": 2,
+      "GP": 4,
+      "TYP": "R",
+      "ROA": 1,
+      "ATT": 3,
+      "ACT": null,
+      "TO": null,
+      "effects": "",
+      "special": "CHR1",
+      "isDefault": false
+    },
+    {
       "gearId": "REL-ASS-DIS",
       "gearName": "Disintegrator",
       "description": "",
@@ -6323,7 +6341,7 @@
       "ACT": null,
       "TO": null,
       "effects": "",
-      "special": "AUT1 HVY",
+      "special": "ACC1 HVY",
       "isDefault": false
     },
     {
@@ -6391,7 +6409,7 @@
       "GP": 2,
       "TYP": "R",
       "ROA": 1,
-      "ATT": 3,
+      "ATT": 4,
       "ACT": null,
       "TO": null,
       "effects": "",
@@ -6432,6 +6450,24 @@
       "TO": null,
       "effects": "",
       "special": "",
+      "isDefault": false
+    },
+    {
+      "gearId": "REL-GLV",
+      "gearName": "Stasis Glaive*",
+      "description": "",
+      "flavor": null,
+      "gearType": "W",
+      "gearCategoryId": "WEP",
+      "seq": 1,
+      "GP": 3,
+      "TYP": "M",
+      "ROA": 1,
+      "ATT": 3,
+      "ACT": null,
+      "TO": null,
+      "effects": "",
+      "special": "STN",
       "isDefault": false
     },
     {
@@ -6485,7 +6521,7 @@
       "ACT": null,
       "TO": null,
       "effects": "",
-      "special": "AUT1",
+      "special": "ACC1",
       "isDefault": false
     },
     {
@@ -6586,7 +6622,7 @@
       "gearType": "W",
       "gearCategoryId": "WEP",
       "seq": 1,
-      "GP": 4,
+      "GP": 3,
       "TYP": "M",
       "ROA": 1,
       "ATT": 3,
@@ -6705,6 +6741,24 @@
       "isDefault": true
     },
     {
+      "gearId": "REL-SPS",
+      "gearName": "Shard Pistol",
+      "description": "",
+      "flavor": null,
+      "gearType": "W",
+      "gearCategoryId": "WEP",
+      "seq": 2,
+      "GP": 2,
+      "TYP": "R",
+      "ROA": 1,
+      "ATT": 3,
+      "ACT": null,
+      "TO": null,
+      "effects": "",
+      "special": "RNG6\"",
+      "isDefault": false
+    },
+    {
       "gearId": "REL-SSP-AR",
       "gearName": "Arise!",
       "description": "At the start of each Turn, roll 1D6. On a 1 or 2, this Unit recovers 1 lost HIT.",
@@ -6775,6 +6829,24 @@
       "effects": "",
       "special": "",
       "isDefault": true
+    },
+    {
+      "gearId": "REL-TWS",
+      "gearName": "Twin Shards",
+      "description": "",
+      "flavor": null,
+      "gearType": "W",
+      "gearCategoryId": "WEP",
+      "seq": 1,
+      "GP": 3,
+      "TYP": "M",
+      "ROA": 1,
+      "ATT": 2,
+      "ACT": null,
+      "TO": null,
+      "effects": "",
+      "special": "2MC",
+      "isDefault": false
     },
     {
       "gearId": "REL-ZAP",
@@ -6928,7 +7000,7 @@
       "gearType": "S",
       "gearCategoryId": "SKL",
       "seq": 100,
-      "GP": 2,
+      "GP": 1,
       "TYP": null,
       "ROA": null,
       "ATT": null,
@@ -8856,7 +8928,7 @@
       "special": "",
       "GP": 13,
       "nameType": "CZIGHEO",
-      "gearIds": "LDR3,REL-PB,REL-PA-DSM,REL-PA-PC,REL-PA-DSR,REL-SSP-AR,REL-SSP-PS,REL-SSP-DW,REL-DW,REL-PROX,STD-TECH,REL-PA-ARC-MS,REL-PA-ARC-DEF,REL-IMP,SOW-BRU1,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-RDAM,SOW-CTR,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-TGH1,SOW-TO2,SOW-TCH,SOW-ACC1,INJ-DC,INJ-BI,INJ-NT,INJ-IM,INJ-DA,INJ-HI"
+      "gearIds": "LDR3,REL-PB,REL-GLV,REL-PA-DSM,REL-PA-PC,REL-PA-DSR,REL-SSP-AR,REL-SSP-PS,REL-SSP-DW,REL-DW,REL-PROX,STD-TECH,REL-PA-ARC-MS,REL-PA-ARC-DEF,REL-IMP,SOW-BRU1,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-RDAM,SOW-CTR,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-TGH1,SOW-TO2,SOW-TCH,SOW-ACC1,INJ-DC,INJ-BI,INJ-NT,INJ-IM,INJ-DA,INJ-HI"
     },
     {
       "unitTypeId": "REL-SEC",
@@ -8873,7 +8945,7 @@
       "special": "",
       "GP": 9,
       "nameType": "CZIGHEO",
-      "gearIds": "REL-BAY,REL-PB,REL-DEV,REL-SEC-RG,REL-DW,REL-IMP,REL-SSP-AR,REL-SSP-PS,REL-SSP-DW,REL-RADBAY,STD-TECH,SOW-TGH1,SOW-TO2,SOW-BRU1,SOW-ACC1,SOW-RDAM,SOW-CTR,SOW-TCH,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,INJ-HI,INJ-DC,INJ-NT,INJ-BI,INJ-DA,INJ-IM"
+      "gearIds": "REL-BAY,REL-PB,REL-GLV,REL-ARC,REL-NEC-BL,REL-DEV,REL-SEC-RG,REL-DW,REL-IMP,REL-SSP-AR,REL-SSP-PS,REL-SSP-DW,REL-RADBAY,STD-TECH,SOW-TGH1,SOW-TO2,SOW-BRU1,SOW-ACC1,SOW-RDAM,SOW-CTR,SOW-TCH,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,INJ-HI,INJ-DC,INJ-NT,INJ-BI,INJ-DA,INJ-IM"
     },
     {
       "unitTypeId": "REL-ASS",
@@ -8890,7 +8962,7 @@
       "special": "",
       "GP": 9,
       "nameType": "CZIGHEO",
-      "gearIds": "REL-PB,REL-BAY,REL-DEV,REL-ASS-DIS,REL-RADBAY,STD-TECH,REL-IMP,REL-DW,REL-SSP-AR,REL-SSP-PS,REL-SSP-DW,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-RDAM,SOW-ACC1,SOW-CTR,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-TGH1,SOW-TO2,SOW-TCH,SOW-BRU1,INJ-BI,INJ-NT,INJ-IM,INJ-HI,INJ-DC,INJ-DA"
+      "gearIds": "REL-PB,REL-TWS,REL-SPS,REL-BAY,REL-DEV,REL-ASS-DIS,REL-RADBAY,STD-TECH,REL-IMP,REL-DW,REL-SSP-AR,REL-SSP-PS,REL-SSP-DW,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-RDAM,SOW-ACC1,SOW-CTR,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-TGH1,SOW-TO2,SOW-TCH,SOW-BRU1,INJ-BI,INJ-NT,INJ-IM,INJ-HI,INJ-DC,INJ-DA"
     },
     {
       "unitTypeId": "REL-NEC",
@@ -8907,7 +8979,7 @@
       "special": "",
       "GP": 7,
       "nameType": "CZIGHEO",
-      "gearIds": "REL-PB,REL-BAY,REL-NEC-CB,REL-NEC-BL,REL-DEV,REL-SSP-AR,REL-SSP-PS,REL-SSP-DW,REL-IMP,STD-TECH,REL-DW,REL-RADBAY,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-TCH,SOW-TGH1,SOW-TO2,SOW-ACC1,SOW-BRU1,SOW-CTR,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-RDAM,INJ-BI,INJ-DA,INJ-DC,INJ-HI,INJ-IM,INJ-NT"
+      "gearIds": "REL-PB,REL-GLV,REL-ARC,REL-BAY,REL-NEC-CB,REL-NEC-BL,REL-DEV,REL-SSP-AR,REL-SSP-PS,REL-SSP-DW,REL-IMP,STD-TECH,REL-DW,REL-RADBAY,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-TCH,SOW-TGH1,SOW-TO2,SOW-ACC1,SOW-BRU1,SOW-CTR,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-RDAM,INJ-BI,INJ-DA,INJ-DC,INJ-HI,INJ-IM,INJ-NT"
     },
     {
       "unitTypeId": "REL-SS",
@@ -9339,7 +9411,7 @@
       "code": "LIM",
       "specialName": "Limited Ammo",
       "description": "This weapon can only be used once during each Mission.",
-      "offsetGP": -1
+      "offsetGP": -2
     },
     {
       "specialId": "W-NCV",
@@ -9363,7 +9435,7 @@
       "code": "RLT",
       "specialName": "Relentless",
       "description": "Each time this Weapon is used in combat, you may re-roll all die results of 6.",
-      "offsetGP": 2
+      "offsetGP": 1
     },
     {
       "specialId": "W-RND_",
@@ -9387,7 +9459,7 @@
       "code": "SPR",
       "specialName": "Spread",
       "description": "Each time this Weapon is used, the Unit may select multiple targets as long as each selected target is a valid target and is Adjacent to another selected target. If multiple targets are selected, distribute this weapon's Attack Dice between these selected targets and perform attacks accordingly. Allocate at least one Attack die to each selected Target.",
-      "offsetGP": 1
+      "offsetGP": 0
     },
     {
       "specialId": "W-STN",
