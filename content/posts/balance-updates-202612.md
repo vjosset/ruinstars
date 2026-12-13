@@ -71,6 +71,7 @@ Their existing Weapons were also updated:
 
 - Chainblade: 6 GP to 5 GP
 - Destroyer HMG\*: 4 GP to 3 GP
+- Rocket Launcher\*: `ATT 2` to `ATT 3`, 2 GP to 3 GP. An explosive should hit harder than that.
 
 ### [Krumpfists](/squadTypes/KF)
 
@@ -104,9 +105,9 @@ If a Weapon looked stronger than it should on a squad type page or in your own s
 
 ## Your Squads
 
-Almost all of these price changes are reductions, so you may find yourself with a few GP to spend. The one exception is the Custom squad's Paired Blades, which cost 1 GP more.
+Almost all of these price changes are reductions, so you may find yourself with a few GP to spend. The exceptions are the Interdictors' Rocket Launcher\* and the Custom squad's Paired Blades, which each cost 1 GP more.
 
-Some of the default squads are also a few GP under 100 for now. I'll be updating them next.
+The default squads have been updated too, and every one of them adds up to exactly 100 GP again.
 
 ---
 
