@@ -40,15 +40,13 @@ export async function saveImage(
   userId: string,
   squadId: string,
   filename: string
-): Promise<string> {
+): Promise<void> {
   try {
     const baseDir = path.resolve(uploadDir, `user_${userId}`, `squad_${squadId}`)
     await fs.mkdir(baseDir, { recursive: true })
 
     const destFilePath = path.join(baseDir, filename)
     await fs.writeFile(destFilePath, buffer)
-
-    return `/api/uploads/user_${userId}/squad_${squadId}/${filename}`
   } catch (error) {
     throw new Error(`Failed to save image: ${error}`)
   }
