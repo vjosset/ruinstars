@@ -2,7 +2,8 @@
 
 const nextConfig = {
   reactStrictMode: true,
-  allowedDevOrigins: ['dev.ruinstars.com'],
+  allowedDevOrigins: [],
+  agentRules: false, // Stop `next dev` from generating AGENTS.md
   turbopack: {},
 
   async redirects() {
