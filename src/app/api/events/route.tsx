@@ -1,6 +1,5 @@
 import { getAuthSession } from '@/lib/auth'
 import { NextResponse, userAgent } from 'next/server'
-import { getRateLimitIp, isRateLimited } from '@/lib/rateLimit'
 import { prisma } from '@/src/lib/prisma'
 import { headers, cookies } from 'next/headers'
 import { isbot } from 'isbot'
@@ -20,11 +19,6 @@ export async function POST(req: Request) {
     const ua = userAgent(req).ua
     if (isbot(ua)) {
       return new NextResponse(null, { status: 204 })
-    }
-
-    const rateLimitIp = getRateLimitIp(req.headers.get('x-forwarded-for'))
-    if (isRateLimited(`events:${rateLimitIp}`, 120, 60 * 1000)) {
-      return new NextResponse(null, { status: 429 })
     }
 
     const body = await req.json()

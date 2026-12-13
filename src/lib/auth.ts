@@ -15,11 +15,8 @@ declare module 'next-auth' {
 }
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { prisma } from '@/src/lib/prisma'
-import { getRateLimitIp, isRateLimited } from '@/lib/rateLimit'
 import { compare } from 'bcryptjs'
 import { createHash } from 'crypto'
-
-const LOGIN_WINDOW_MS = 15 * 60 * 1000
 
 // Fingerprint of the stored password hash. Kept in the session token so that changing the
 // password invalidates every session issued before the change.
@@ -35,18 +32,9 @@ export const authOptions: NextAuthOptions = {
         userName: { label: 'User Name', type: 'text' },
         password: { label: 'Password', type: 'password' },
       },
-      async authorize(credentials, req) {
+      async authorize(credentials) {
         if (!credentials?.userName || !credentials?.password) {
           return null
-        }
-
-        // Per IP + user name, so nobody can lock another player out; plus a wider per-IP cap
-        const ip = getRateLimitIp(req?.headers?.['x-forwarded-for'])
-        if (
-          isRateLimited(`login:${ip}`, 50, LOGIN_WINDOW_MS) ||
-          isRateLimited(`login:${ip}:${credentials.userName.toLowerCase()}`, 10, LOGIN_WINDOW_MS)
-        ) {
-          throw new Error('RateLimited')
         }
 
         const user = await prisma.user.findUnique({

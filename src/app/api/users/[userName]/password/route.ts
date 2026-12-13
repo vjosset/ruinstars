@@ -1,7 +1,6 @@
 import { getAuthSession } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { UserService } from '@/services'
-import { isRateLimited } from '@/lib/rateLimit'
 import { compare, hash } from 'bcryptjs'
 import { NextResponse } from 'next/server'
 
@@ -20,10 +19,6 @@ export async function PUT(req: Request, { params }: { params: Promise<{ userName
 
   if (password.length < 6) {
     return new NextResponse('Password is too short (minimum 6 characters)', { status: 400 })
-  }
-
-  if (isRateLimited(`password:${session.user.userId}`, 10, 15 * 60 * 1000)) {
-    return new NextResponse('Too many attempts. Please try again later.', { status: 429 })
   }
 
   const existing = await prisma.user.findUnique({

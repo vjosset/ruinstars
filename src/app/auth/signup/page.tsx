@@ -78,9 +78,7 @@ export default function SignUpPage() {
         setError('Sign in failed after registration.')
       }
     } else {
-      setError(res.status === 429
-        ? 'Too many sign-ups from your network. Please try again later.'
-        : 'Sign up failed. Username may already exist.')
+      setError('Sign up failed. Username may already exist.')
     }
   }
 

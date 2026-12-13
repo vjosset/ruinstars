@@ -41,9 +41,7 @@ export default function LogInPage() {
       const message =
         res?.error === 'CredentialsSignin'
           ? 'Invalid userName or password.'
-          : res?.error === 'RateLimited'
-            ? 'Too many login attempts. Please try again in 15 minutes.'
-            : 'Something went wrong. Please try again.'
+          : 'Something went wrong. Please try again.'
       setError(message)
     }
   }
