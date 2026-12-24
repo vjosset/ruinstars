@@ -181,7 +181,6 @@ export class SquadTypeRepository extends BaseRepository {
   }): User {
     const input: UserCtorInput = {
       userId: row.userId,
-      email: null,
       userName: row.userName,
       squads: []
     }

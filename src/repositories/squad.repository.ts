@@ -265,7 +265,7 @@ export class SquadRepository extends BaseRepository {
       campaign: row.campaign,
       // Keep nested records as-is; Squad constructor will recursively wrap them.
       units: row.units ?? null,
-      user: row.user ? new User({ userId: row.user.userId, userName: row.user.userName, email: null }) : null,
+      user: row.user ? new User({ userId: row.user.userId, userName: row.user.userName }) : null,
       squadType: row.squadType
         ? {
           ...row.squadType,
