@@ -1,3 +1,4 @@
+import { MIN_PASSWORD_LENGTH, getUserNameError } from '@/lib/config/game_config'
 import { generateId } from '@/lib/id'
 import { prisma } from '@/lib/prisma'
 import { SquadService } from '@/services'
@@ -11,15 +12,16 @@ export async function POST(req: Request) {
     return new NextResponse('Missing fields', { status: 400 })
   }
 
-  if (userName.length < 4) {
-    return new NextResponse('UserName is too short (minimum 4 characters)', { status: 400 })
+  const userNameError = getUserNameError(userName)
+  if (userNameError) {
+    return new NextResponse(userNameError, { status: 400 })
   }
 
-  if (password.length < 6) {
-    return new NextResponse('Password is too short (minimum 6 characters)', { status: 400 })
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    return new NextResponse(`Password is too short (minimum ${MIN_PASSWORD_LENGTH} characters)`, { status: 400 })
   }
 
-  const existing = await prisma.user.findUnique({ where: { userName } })
+  const existing = await prisma.user.findUnique({ where: { userName }, select: { userId: true } })
   if (existing) {
     return new NextResponse('User already exists', { status: 409 })
   }

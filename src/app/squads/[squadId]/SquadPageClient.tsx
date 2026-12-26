@@ -190,7 +190,7 @@ export default function SquadPageClient({
       setShowEditSquadModal(false)
     } else {
       console.error('Failed to update squad info')
-      toast.error('Failed to save')
+      toast.error((await res.text()) || 'Failed to save')
     }
   }
   

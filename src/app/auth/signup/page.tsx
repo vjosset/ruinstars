@@ -2,6 +2,7 @@
 
 import { Button, Input } from '@/components/ui'
 import PageTitle from '@/components/ui/PageTitle'
+import { MIN_PASSWORD_LENGTH, USERNAME_RULES, getUserNameError } from '@/lib/config/game_config'
 import { signIn } from 'next-auth/react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -34,23 +35,14 @@ export default function SignUpPage() {
     e.preventDefault()
     setError('')
 
-    if (userName.length < 4) {
-      setError('User name must be at least 4 characters long.')
+    const userNameError = getUserNameError(userName)
+    if (userNameError) {
+      setError(userNameError)
       return
     }
 
-    if (userName.includes('@')) {
-      setError('User name cannot contain \'@\'. Please do not use your email address as a username.')
-      return
-    }
-
-    if (userName.includes(' ') || userName.includes('%') || userName.includes('?') || userName.includes('#') || userName.includes('/')|| userName.includes('\\')) {
-      setError('User name cannot contain special characters (spaces, %, ?, #, /, \\).')
-      return
-    }
-  
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters long.')
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`)
       return
     }
 
@@ -78,7 +70,7 @@ export default function SignUpPage() {
         setError('Sign in failed after registration.')
       }
     } else {
-      setError('Sign up failed. Username may already exist.')
+      setError((await res.text()) || 'Sign up failed.')
     }
   }
 
@@ -91,7 +83,7 @@ export default function SignUpPage() {
       <div className="max-w-sm w-full mx-auto space-y-4">
         <p>
           Create an account to manage your squads, track stats, and more. <br/>
-          Please ensure your username is at least 4 characters long and your password is at least 6 characters long.<br/>
+          Your username must be {USERNAME_RULES}, and your password at least {MIN_PASSWORD_LENGTH} characters long.<br/>
           Please do not use your email address as a username, as it will not be used for account recovery.
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">

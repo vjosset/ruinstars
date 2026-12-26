@@ -1,7 +1,7 @@
 'use client'
 
 import { Button, Input, Modal, SectionTitle } from '@/components/ui'
-import { GAME } from '@/lib/config/game_config'
+import { GAME, MIN_PASSWORD_LENGTH } from '@/lib/config/game_config'
 import { signIn, signOut, useSession } from 'next-auth/react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
@@ -37,8 +37,8 @@ export default function SettingsForm() {
       return
     }
 
-    if (password.length < 6) {
-      toast.error('Password must be at least 6 characters long.')
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      toast.error(`Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`)
       return
     }
 

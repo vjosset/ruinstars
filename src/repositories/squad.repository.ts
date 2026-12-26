@@ -159,35 +159,13 @@ export class SquadRepository extends BaseRepository {
     return new Squad(this.toSquadCtorInput(row))
   }
 
-  async getRandomSpotlightSquad(excludeSquadId?: string): Promise<Squad | null> {
+  async getSpotlightSquadIds(): Promise<string[]> {
     const rows = await this.prisma.squad.findMany({
       where: { isSpotlight: true },
-      include: {
-        squadType: {
-          include: {
-            faction: true
-          }
-        },
-        user: {
-          select: {
-            userId: true,
-            userName: true
-          }
-        },
-        units: {
-          include: {
-            unitType: true
-          },
-          orderBy: { seq: 'asc' }
-        }
-      }
+      select: { squadId: true }
     })
 
-    if (!rows.length) return null
-    const eligible = excludeSquadId ? rows.filter(r => r.squadId !== excludeSquadId) : rows
-    const pool = eligible.length > 0 ? eligible : rows
-    const row = pool[Math.floor(Math.random() * pool.length)]
-    return new Squad(this.toSquadCtorInput(row))
+    return rows.map(row => row.squadId)
   }
 
   async getSquadsByUserId(userId: string): Promise<Squad[]> {

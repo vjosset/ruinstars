@@ -1,11 +1,7 @@
 import { getAuthSession } from '@/lib/auth'
 import { NextResponse } from 'next/server'
 import { SquadService } from '@/services/squad.service'
-import { Squad } from '@/types'
-
-// The only fields an owner may change here. Never pass the raw body through: it could set
-// userId, isSpotlight, eloRating, etc. Campaigns are saved through /campaign only.
-const EDITABLE_FIELDS = ['squadName', 'description', 'notes', 'maxGP', 'turn', 'MP', 'TO'] as const
+import { parseSquadUpdates, readJson } from '@/lib/utils/requestInput'
 
 export async function GET(req: Request, { params }: { params: Promise<{ squadId: string }> }) {
   const { squadId } = await params
@@ -34,14 +30,13 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ squadI
     return new NextResponse('Forbidden', { status: 403 })
   }
 
-  // Keep only the editable fields from the request
-  const body = await req.json()
-  const updates: Partial<Squad> = Object.fromEntries(
-    EDITABLE_FIELDS.filter(field => body?.[field] !== undefined).map(field => [field, body[field]])
-  )
+  // Only the fields an owner may change get through, checked by type and range. Never pass
+  // the raw body on: it could set userId, isSpotlight, eloRating, etc.
+  const parsed = parseSquadUpdates(await readJson(req))
+  if (parsed.error !== undefined) return new NextResponse(parsed.error, { status: 400 })
 
   // Run the update (returns the updated object)
-  const updated = await SquadService.updateSquad(squadId, updates)
+  const updated = await SquadService.updateSquad(squadId, parsed.data)
 
   return NextResponse.json(updated?.toPlain())
 }

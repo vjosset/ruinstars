@@ -40,18 +40,14 @@ export class SquadService {
   }
 
   static async getRandomSpotlightSquad(excludeSquadId?: string): Promise<Squad | null> {
-    const raw = await this.repository.getRandomSpotlightSquad(excludeSquadId)
-    if (!raw) return null
-    const squad = new Squad(raw)
+    const ids = await this.repository.getSpotlightSquadIds()
+    if (!ids.length) return null
 
-    if (squad.units && squad.units.length > 0) {
-      const allGears = await GearService.getAllGears()
-      await Promise.all(squad.units.map(async unit => {
-        await GearService.loadUnitGear(unit, allGears)
-        await UnitService.applyGearMods(unit)
-      }))
-    }
-    return squad
+    // Avoid repeating the squad already on screen, unless it is the only one
+    const eligible = excludeSquadId ? ids.filter(id => id !== excludeSquadId) : ids
+    const pool = eligible.length > 0 ? eligible : ids
+    const squadId = pool[Math.floor(Math.random() * pool.length)]
+    return this.getSquad(squadId)
   }
 
   static async createSquad(data: Partial<Squad>): Promise<Squad | null> {

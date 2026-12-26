@@ -2,6 +2,8 @@ import { getAuthSession } from '@/lib/auth'
 import { NextResponse } from 'next/server'
 import { UnitService } from '@/services/unit.service'
 import { SquadService } from '@/services/squad.service'
+import { UnitTypeService } from '@/services/unitType.service'
+import { parseUnitUpdates, readJson } from '@/lib/utils/requestInput'
 
 // Get a Unit
 export async function GET(req: Request, { params }: { params: Promise<{ unitId: string }> }) {
@@ -15,7 +17,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ unitId: 
 // Update a Unit
 export async function PATCH(req: Request, { params }: { params: Promise<{ unitId: string }> }) {
   const { unitId } = await params
-  const { unitName, unitTypeId, gearIds, currHIT, isActivated, medalIds } = await req.json()
+  const parsed = parseUnitUpdates(await readJson(req))
+  if (parsed.error !== undefined) return new NextResponse(parsed.error, { status: 400 })
+  const updates = parsed.data
 
   const session = await getAuthSession()
   if (!session?.user) return new NextResponse('Unauthorized', { status: 401 })
@@ -28,13 +32,12 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ unitId
     return new NextResponse('Forbidden', { status: 403 })
   }
 
-  const updates = {
-    unitName,
-    unitTypeId,
-    gearIds,
-    currHIT,
-    isActivated,
-    medalIds
+  // A unit can only change to a unit type of its own squad's type
+  if (updates.unitTypeId !== undefined && updates.unitTypeId !== unit.unitTypeId) {
+    const unitType = await UnitTypeService.getUnitTypeRow(updates.unitTypeId)
+    if (!unitType || unitType.squadTypeId !== squad.squadTypeId) {
+      return new NextResponse('unitTypeId does not belong to this squad\'s type', { status: 400 })
+    }
   }
 
   const newUnit = await UnitService.updateUnit(unitId, updates)

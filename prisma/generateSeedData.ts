@@ -40,7 +40,9 @@ async function exportCoreData() {
       prisma.gear.findMany({ orderBy: { gearId: 'asc' } }),
       prisma.unitType.findMany({ orderBy: [{ squadTypeId: 'asc' }, { seq: 'asc' }] }),
       prisma.special.findMany({ orderBy: [{scope: 'asc'}, {code: 'asc' }]}),
-      prisma.user.findMany({ where: seedUserFilter }),
+      // Never export password hashes: this file is committed to a public repo.
+      // seed.ts gives these accounts a random password instead.
+      prisma.user.findMany({ where: seedUserFilter, select: { userId: true, userName: true } }),
       prisma.squad.findMany({
         where: { user: seedUserFilter },
         orderBy: [{ userId: 'asc' }, { seq: 'asc' }]

@@ -1,8 +1,7 @@
-import { prisma } from '@/src/lib/prisma'
-import type { PrismaClient } from '@prisma/client'
+import { prisma, type AppPrismaClient } from '@/src/lib/prisma'
 
 export abstract class BaseRepository {
-  protected prisma: PrismaClient
+  protected prisma: AppPrismaClient
 
   constructor() {
     this.prisma = prisma

@@ -1,4 +1,5 @@
 import { getAuthSession } from '@/lib/auth'
+import { MIN_PASSWORD_LENGTH } from '@/lib/config/game_config'
 import { prisma } from '@/lib/prisma'
 import { UserService } from '@/services'
 import { compare, hash } from 'bcryptjs'
@@ -17,8 +18,8 @@ export async function PUT(req: Request, { params }: { params: Promise<{ userName
     return new NextResponse('Missing fields', { status: 400 })
   }
 
-  if (password.length < 6) {
-    return new NextResponse('Password is too short (minimum 6 characters)', { status: 400 })
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    return new NextResponse(`Password is too short (minimum ${MIN_PASSWORD_LENGTH} characters)`, { status: 400 })
   }
 
   const existing = await prisma.user.findUnique({
@@ -33,7 +34,8 @@ export async function PUT(req: Request, { params }: { params: Promise<{ userName
 
   const res = await prisma.user.update( {
     where: { userId: session.user.userId },
-    data: { password: hashed }
+    data: { password: hashed },
+    select: { password: true }
   })
   
   // If update is successful, res should be the updated user.

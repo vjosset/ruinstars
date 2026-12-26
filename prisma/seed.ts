@@ -1,5 +1,6 @@
 import { PrismaClient } from '@prisma/client'
 import { hash } from 'bcryptjs'
+import { randomBytes } from 'crypto'
 import fs from 'fs/promises'
 import path from 'path'
 
@@ -10,14 +11,18 @@ async function runSeed(seed: any) {
   if (seed.users) {
     console.log('  Seeding Users...')
     for (const user of seed.users) {
-      // Seed user
+      // Seed user. A plaintext password may be given for local test users (seed-data-dev.json).
+      // System accounts (seed-data-core.json) carry none and get a random one nobody knows;
+      // set SEED_SYSTEM_PASSWORD to log in as them on a local database.
+      // Existing users are left untouched (update: {}), so this never changes a live password.
+      const password = user.password ?? process.env.SEED_SYSTEM_PASSWORD ?? randomBytes(32).toString('hex')
       await prisma.user.upsert({
         where: { userId: user.userId },
         update: {},
         create: {
           userId: user.userId,
           userName: user.userName,
-          password: await hash(user.password, 10)
+          password: await hash(password, 10)
         }
       })
     }

@@ -190,7 +190,7 @@ export default function UnitEditorModal({
           onSave(result)
           onClose()
         } else {
-          toast.error('Failed to save Unit')
+          toast.error((await res.text()) || 'Failed to save Unit')
         }
       }
     } catch (err: any) {

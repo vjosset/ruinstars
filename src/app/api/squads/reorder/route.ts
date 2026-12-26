@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getAuthSession } from '@/src/lib/auth'
 import { SquadService } from '@/services'
+import { parseReorder, readJson } from '@/lib/utils/requestInput'
 
 export async function POST(req: Request) {
   const session = await getAuthSession()
@@ -8,19 +9,12 @@ export async function POST(req: Request) {
     return new NextResponse('Unauthorized', { status: 401 })
   }
 
-  let updates
-  try {
-    updates = await req.json()
-  } catch {
-    return new NextResponse('Invalid JSON', { status: 400 })
-  }
-
-  if (!Array.isArray(updates) || !updates.every(u => u.squadId && typeof u.seq === 'number')) {
-    return new NextResponse('Invalid request body', { status: 400 })
-  }
+  const parsed = parseReorder(await readJson(req), 'squadId')
+  if (parsed.error !== undefined) return new NextResponse(parsed.error, { status: 400 })
+  const updates = parsed.data
 
   try {
-    for (var update of updates) {
+    for (const update of updates) {
       // Check if the user is allowed to update this squad
       const squad = await SquadService.getSquadRow(update.squadId)
       if (!squad) {
