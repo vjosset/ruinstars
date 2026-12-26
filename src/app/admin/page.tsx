@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 export default async function AdminPage() {
   const session = await getAuthSession()
 
-  if (session?.user?.userId !== 'vince') return notFound()
+  if (!session?.user?.isAdmin) return notFound()
 
   return (
     <div className="px-1 py-8 max-w-6xl mx-auto">

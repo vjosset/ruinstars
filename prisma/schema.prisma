@@ -10,6 +10,7 @@ datasource db {
 model User {
   userId    String   @id @db.VarChar(20)
   userName  String   @unique @db.VarChar(250)
+  isAdmin   Boolean  @default(false)
   password  String   @db.VarChar(250)
   createdAt DateTime @default(now())
   eloRating Float    @default(1000)

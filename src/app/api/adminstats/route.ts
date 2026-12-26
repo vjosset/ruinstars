@@ -6,7 +6,7 @@ import { NextResponse } from 'next/server'
 // Get the stats
 export async function GET() {
   const session = await getAuthSession()
-  if (!session?.user || session.user.userId !== 'vince'){
+  if (!session?.user?.isAdmin) {
     return new NextResponse('Unauthorized', { status: 401 })
   }
 

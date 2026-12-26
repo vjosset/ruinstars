@@ -72,7 +72,7 @@ export default async function UserPage({ params, searchParams }: { params: Promi
         </PageTitle>
         {isOwner && (
           <div className="absolute top-0 right-0 flex items-center gap-3">
-            {session?.user?.userId === 'vince' && (
+            {session?.user?.isAdmin && (
               <Link href="/admin" className="text-muted hover:text-main transition-colors" title="Admin">
                 <FiActivity size={20} />
               </Link>

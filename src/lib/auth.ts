@@ -1,18 +1,5 @@
+// The User, Session and JWT shapes used here are declared in src/types/next-auth.d.ts
 import { NextAuthOptions, getServerSession } from 'next-auth'
-
-declare module 'next-auth' {
-  interface User {
-    userId: string
-    userName: string
-    passwordVersion?: string
-  }
-  interface Session {
-    user: User & {
-      userId: string
-      userName: string
-    }
-  }
-}
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { prisma } from '@/src/lib/prisma'
 import { compare } from 'bcryptjs'
@@ -39,7 +26,7 @@ export const authOptions: NextAuthOptions = {
 
         const user = await prisma.user.findUnique({
           where: { userName: credentials.userName },
-          select: { userId: true, userName: true, password: true },
+          select: { userId: true, userName: true, password: true, isAdmin: true },
         })
         if (!user) {
           return null
@@ -55,6 +42,7 @@ export const authOptions: NextAuthOptions = {
           userId: user.userId,
           userName: user.userName,
           passwordVersion: getPasswordVersion(user.password),
+          isAdmin: user.isAdmin,
         }
       },
     }),
@@ -65,26 +53,27 @@ export const authOptions: NextAuthOptions = {
   },
   callbacks: {
     async session({ session, token }) {
-      if (session.user && token) {
-        session.user.userId = token.userId as string
-        session.user.userName = token.userName as string
+      session.user = {
+        userId: token.userId,
+        userName: token.userName,
+        isAdmin: token.isAdmin,
       }
       return session
     },
     async jwt({ token, user }) {
       if (user) {
-        token.id = user.userId
         token.userId = user.userId
         token.userName = user.userName
         token.passwordVersion = user.passwordVersion
+        token.isAdmin = user.isAdmin
         return token
       }
 
-      let row: { password: string } | null
+      let row: { password: string; isAdmin: boolean } | null
       try {
         row = await prisma.user.findUnique({
-          where: { userId: token.userId as string },
-          select: { password: true },
+          where: { userId: token.userId },
+          select: { password: true, isAdmin: true },
         })
       } catch (err) {
         // A database hiccup must not log everyone out
@@ -101,6 +90,8 @@ export const authOptions: NextAuthOptions = {
 
       // Sessions from before this check existed have no version yet: adopt the current one
       token.passwordVersion = passwordVersion
+      // Re-read on every request, so granting or removing admin takes effect right away
+      token.isAdmin = row.isAdmin
       return token
     }
   },
