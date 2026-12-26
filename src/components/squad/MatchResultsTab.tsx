@@ -4,7 +4,7 @@ import { SquadLink, UserLink } from '@/components/nav/Links'
 import { Button, Modal } from '@/components/ui'
 import { dateToDisplay } from '@/lib/utils/utils'
 import { MatchResultPlain, SquadIdentity } from '@/types'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { FiCheck, FiRefreshCw, FiTrash2 } from 'react-icons/fi'
 import { toast } from 'sonner'
 
@@ -117,14 +117,15 @@ export default function MatchResultsTab({
 
   // History is viewer-aware: the owner gets unconfirmed results too, everyone else
   // only confirmed ones. So this is the single source for the list.
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoading(true)
     const historyRes = await fetch(`/api/squads/${squadId}/matchResults`)
     if (historyRes.ok) setHistory(await historyRes.json())
     setLoading(false)
-  }
+  }, [squadId])
 
-  useEffect(() => { fetchData() }, [squadId, isOwner])
+  // isOwner isn't read by fetchData, but the API's response depends on who is viewing
+  useEffect(() => { fetchData() }, [fetchData, isOwner])
 
   const handleConfirm = async (matchResultId: number) => {
     const res = await fetch(`/api/matchResults/${matchResultId}/confirm`, { method: 'PATCH' })

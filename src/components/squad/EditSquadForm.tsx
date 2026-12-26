@@ -55,7 +55,7 @@ const EditSquadForm = forwardRef(function EditSquadForm(
     } else {
       onSaveDisabledChange?.(false)
     }
-  }, [activeTab, rawImageSrc, croppedAreaPixels, isSaving])
+  }, [activeTab, rawImageSrc, croppedAreaPixels, isSaving, onSaveDisabledChange])
 
   useImperativeHandle(ref, () => ({
     handleSubmit: async () => {

@@ -66,8 +66,6 @@ export default function UnitEditorModal({
 
   const selectedUnitType = unitTypes.find((ut) => ut.unitTypeId === unitTypeId)
 
-  const [totalGPString, setTotalGPString] = useState('')
-
   const getEditUnitTotalGPString = () => {
     if (!selectedUnitType) return ''
 
@@ -80,10 +78,7 @@ export default function UnitEditorModal({
     return unitTypeGP + (gearGP > 0 ? `+${gearGP}` : '')
   }
 
-  // Add effect to update totalGP when selections change
-  useEffect(() => {
-    setTotalGPString(getEditUnitTotalGPString())
-  }, [selectedUnitType, gearIds])
+  const totalGPString = getEditUnitTotalGPString()
 
   // Handle loading times
   useEffect(() => {

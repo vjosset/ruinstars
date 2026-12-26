@@ -39,6 +39,8 @@ export default [
       'indent': ['warn', 2],
       'eqeqeq': ['error', 'always', { null: 'ignore' }],
       'prefer-const': 'warn',
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       'no-unused-vars': 'off',
       'unused-imports/no-unused-imports': 'warn',
       'unused-imports/no-unused-vars': [
