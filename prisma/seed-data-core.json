@@ -5099,7 +5099,7 @@
       "ACT": null,
       "TO": null,
       "effects": "",
-      "special": "HVY ACC1",
+      "special": "HVY ACC1 MIN6\"",
       "isDefault": false
     },
     {
@@ -6197,7 +6197,7 @@
       "ACT": null,
       "TO": null,
       "effects": "",
-      "special": "HVY ACC1",
+      "special": "HVY ACC1 MIN6\"",
       "isDefault": true
     },
     {
@@ -9412,6 +9412,14 @@
       "specialName": "Limited Ammo",
       "description": "This weapon can only be used once during each Mission.",
       "offsetGP": -2
+    },
+    {
+      "specialId": "W-MIN_",
+      "scope": "W",
+      "code": "MIN_",
+      "specialName": "Minimum Range _",
+      "description": "This weapon's minimum range for target selection is _.",
+      "offsetGP": -1
     },
     {
       "specialId": "W-NCV",
