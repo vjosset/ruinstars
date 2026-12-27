@@ -7427,7 +7427,7 @@
     {
       "gearId": "SOW-ACC1",
       "gearName": "Accurate 1",
-      "description": "Each time this Unit performs the Ranged Combat action, this Unit may re-roll up to 1 of its Ranged Combat attack dice. This is cumulative with other Accurate specials (e.g. on this Unit's weapons).",
+      "description": "{{ACC1}}",
       "flavor": null,
       "gearType": "S",
       "gearCategoryId": "SOW",
@@ -7463,7 +7463,7 @@
     {
       "gearId": "SOW-BRU1",
       "gearName": "Brutal 1",
-      "description": "Each time this Unit performs the Melee Combat action, this Unit may re-roll up to 1 of its Melee Combat attack dice. This is cumulative with other Brutal specials (e.g. on this Unit's weapons).",
+      "description": "{{BRU1}}",
       "flavor": null,
       "gearType": "S",
       "gearCategoryId": "SOW",
