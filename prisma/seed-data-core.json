@@ -297,6 +297,24 @@
       "isDefault": false
     },
     {
+      "gearId": "CUS-S-BUL",
+      "gearName": "Bulwark*",
+      "description": "Each time a Squadmate within 6\" of this Unit is the target of a Melee Attack, that Squadmate may re-roll up to 1 of its Armor Saves. This is cumulative with Tough specials.",
+      "flavor": null,
+      "gearType": "S",
+      "gearCategoryId": "SKL",
+      "seq": 201,
+      "GP": 3,
+      "TYP": null,
+      "ROA": null,
+      "ATT": null,
+      "ACT": null,
+      "TO": null,
+      "effects": "",
+      "special": "",
+      "isDefault": false
+    },
+    {
       "gearId": "CUS-S-CAM",
       "gearName": "Camouflaged*",
       "description": "{{CAM}}",
@@ -340,7 +358,7 @@
       "gearType": "S",
       "gearCategoryId": "SKL",
       "seq": 204,
-      "GP": 2,
+      "GP": 1,
       "TYP": null,
       "ROA": null,
       "ATT": null,
@@ -376,7 +394,7 @@
       "gearType": "S",
       "gearCategoryId": "SKL",
       "seq": 206,
-      "GP": 2,
+      "GP": 1,
       "TYP": null,
       "ROA": null,
       "ATT": null,
@@ -406,13 +424,13 @@
     },
     {
       "gearId": "CUS-S-DIS",
-      "gearName": "Disciplined",
+      "gearName": "Disciplined*",
       "description": "{{DIS}}",
       "flavor": null,
       "gearType": "S",
       "gearCategoryId": "SKL",
       "seq": 208,
-      "GP": 2,
+      "GP": 3,
       "TYP": null,
       "ROA": null,
       "ATT": null,
@@ -502,7 +520,7 @@
       "gearType": "S",
       "gearCategoryId": "SKL",
       "seq": 213,
-      "GP": 2,
+      "GP": 3,
       "TYP": null,
       "ROA": null,
       "ATT": null,
@@ -538,7 +556,7 @@
       "gearType": "S",
       "gearCategoryId": "SKL",
       "seq": 215,
-      "GP": 2,
+      "GP": 1,
       "TYP": null,
       "ROA": null,
       "ATT": null,
@@ -605,12 +623,12 @@
     {
       "gearId": "CUS-S-MSK",
       "gearName": "Melee Training*",
-      "description": "This Unit gains +1 MSK (maximum 5).",
+      "description": "This Unit gains +1 SKL on its Melee weapons (maximum 5).",
       "flavor": null,
       "gearType": "S",
       "gearCategoryId": "SKL",
       "seq": 230,
-      "GP": 3,
+      "GP": 2,
       "TYP": null,
       "ROA": null,
       "ATT": null,
@@ -659,12 +677,12 @@
     {
       "gearId": "CUS-S-RSK",
       "gearName": "Ranged Training*",
-      "description": "This Unit gains +1 RSK (maximum 5).",
+      "description": "This Unit gains +1 SKL on its Ranged weapons (maximum 5).",
       "flavor": null,
       "gearType": "S",
       "gearCategoryId": "SKL",
       "seq": 231,
-      "GP": 3,
+      "GP": 2,
       "TYP": null,
       "ROA": null,
       "ATT": null,
@@ -687,6 +705,24 @@
       "ROA": null,
       "ATT": null,
       "ACT": 1,
+      "TO": null,
+      "effects": "",
+      "special": "",
+      "isDefault": false
+    },
+    {
+      "gearId": "CUS-S-SHD",
+      "gearName": "Shield",
+      "description": "Each time this Unit is the target of a Melee Attack, Armor Save rolls of 1 and 2 count as Critical Saves. This is not cumulative with Hardened.",
+      "flavor": null,
+      "gearType": "S",
+      "gearCategoryId": "SKL",
+      "seq": 220,
+      "GP": 2,
+      "TYP": null,
+      "ROA": null,
+      "ATT": null,
+      "ACT": null,
       "TO": null,
       "effects": "",
       "special": "",
@@ -1266,6 +1302,24 @@
       "TO": null,
       "effects": "",
       "special": "HVY BLS",
+      "isDefault": false
+    },
+    {
+      "gearId": "CUS-W-SNP",
+      "gearName": "Sniper Rifle",
+      "description": "",
+      "flavor": null,
+      "gearType": "W",
+      "gearCategoryId": "WEP",
+      "seq": 19,
+      "GP": 4,
+      "TYP": "R",
+      "ROA": 1,
+      "ATT": 4,
+      "ACT": null,
+      "TO": null,
+      "effects": "",
+      "special": "HVY ACC1 MIN6\"",
       "isDefault": false
     },
     {
@@ -7891,7 +7945,7 @@
       "special": "",
       "GP": 8,
       "nameType": "Light Melee",
-      "gearIds": "CUS-W-CBL,CUS-W-M2R,CUS-W-M2S,CUS-W-M3,CUS-W-M3C,CUS-W-M3R,CUS-W-M4,CUS-W-R2S,CUS-W-R3S,CUS-W-R2SB,CUS-W-R3SC,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CLB,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-FLY,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-RSK,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
+      "gearIds": "CUS-W-CBL,CUS-W-M2R,CUS-W-M2S,CUS-W-M3,CUS-W-M3C,CUS-W-M3R,CUS-W-M4,CUS-W-R2S,CUS-W-R3S,CUS-W-R2SB,CUS-W-R3SC,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-RSK,CUS-S-BUL,CUS-S-SHD,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
     },
     {
       "unitTypeId": "CUS-LGTR",
@@ -7908,7 +7962,7 @@
       "special": "",
       "GP": 9,
       "nameType": "Light Ranged",
-      "gearIds": "CUS-W-FST,CUS-W-M2,CUS-W-M2R,CUS-W-M3,CUS-W-M3R,CUS-W-R2,CUS-W-R3B,CUS-W-R3R,CUS-W-R4H,CUS-W-R4,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CLB,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-FLY,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-MSK,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
+      "gearIds": "CUS-W-FST,CUS-W-M2,CUS-W-M2R,CUS-W-M3,CUS-W-M3R,CUS-W-R2,CUS-W-R3B,CUS-W-R3R,CUS-W-R4H,CUS-W-SNP,CUS-W-R4,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-MSK,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
     },
     {
       "unitTypeId": "CUS-MEDM",
@@ -7925,7 +7979,7 @@
       "special": "",
       "GP": 11,
       "nameType": "Medium Melee",
-      "gearIds": "CUS-W-CBL,CUS-W-M2R,CUS-W-M2S,CUS-W-M3,CUS-W-M3C,CUS-W-M3R,CUS-W-M4,CUS-W-R2S,CUS-W-R3S,CUS-W-R2SB,CUS-W-R3SC,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CLB,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-FLY,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-RSK,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
+      "gearIds": "CUS-W-CBL,CUS-W-M2R,CUS-W-M2S,CUS-W-M3,CUS-W-M3C,CUS-W-M3R,CUS-W-M4,CUS-W-R2S,CUS-W-R3S,CUS-W-R2SB,CUS-W-R3SC,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-RSK,CUS-S-BUL,CUS-S-SHD,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
     },
     {
       "unitTypeId": "CUS-MEDR",
@@ -7942,7 +7996,7 @@
       "special": "",
       "GP": 12,
       "nameType": "Medium Ranged",
-      "gearIds": "CUS-W-FST,CUS-W-M2,CUS-W-M2R,CUS-W-M3,CUS-W-M3R,CUS-W-R2,CUS-W-R3B,CUS-W-R3R,CUS-W-R4H,CUS-W-R4,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CLB,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-FLY,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-MSK,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
+      "gearIds": "CUS-W-FST,CUS-W-M2,CUS-W-M2R,CUS-W-M3,CUS-W-M3R,CUS-W-R2,CUS-W-R3B,CUS-W-R3R,CUS-W-R4H,CUS-W-SNP,CUS-W-R4,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-MSK,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
     },
     {
       "unitTypeId": "CUS-HVYM",
@@ -7959,7 +8013,7 @@
       "special": "",
       "GP": 15,
       "nameType": "Heavy Melee",
-      "gearIds": "CUS-W-CBL,CUS-W-M2R,CUS-W-M2S,CUS-W-M3,CUS-W-M3C,CUS-W-M3R,CUS-W-M4,CUS-W-R2S,CUS-W-R3S,CUS-W-R2SB,CUS-W-R3SC,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CLB,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-FLY,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-RSK,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
+      "gearIds": "CUS-W-CBL,CUS-W-M2R,CUS-W-M2S,CUS-W-M3,CUS-W-M3C,CUS-W-M3R,CUS-W-M4,CUS-W-R2S,CUS-W-R3S,CUS-W-R2SB,CUS-W-R3SC,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-RSK,CUS-S-BUL,CUS-S-SHD,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
     },
     {
       "unitTypeId": "CUS-HVYR",
@@ -7976,7 +8030,7 @@
       "special": "",
       "GP": 16,
       "nameType": "Heavy Ranged",
-      "gearIds": "CUS-W-FST,CUS-W-M2,CUS-W-M2R,CUS-W-M3,CUS-W-M3R,CUS-W-R2,CUS-W-R3B,CUS-W-R3R,CUS-W-R4H,CUS-W-R4,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CLB,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-FLY,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-MSK,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
+      "gearIds": "CUS-W-FST,CUS-W-M2,CUS-W-M2R,CUS-W-M3,CUS-W-M3R,CUS-W-R2,CUS-W-R3B,CUS-W-R3R,CUS-W-R4H,CUS-W-SNP,CUS-W-R4,CUS-S-ACC,CUS-S-BRU,CUS-S-CAM,CUS-S-CMB,CUS-S-CTR,CUS-S-DDM,CUS-S-DEV,CUS-S-DIS,CUS-S-DLS,CUS-S-DOD,CUS-S-GRN,CUS-S-HRD,CUS-S-INF,CUS-S-INIT,CUS-S-LFD,CUS-S-MED,CUS-S-PAR,CUS-S-REL,CUS-S-SBY,CUS-S-SPT,CUS-S-STL,CUS-S-SWF,CUS-S-TCH,CUS-S-TGH,CUS-S-TOX,CUS-S-LDR,CUS-S-MSK,CUS-SSP-ACC,CUS-SSP-BRU,CUS-SSP-CTR,CUS-SSP-DDM,CUS-SSP-DOD,CUS-SSP-STL,CUS-SSP-SWF,CUS-SSP-TGH,SOW-CTR,SOW-BRU1,SOW-ACC1,SOW-TGH1,SOW-TO2,SOW-MDAM,SOW-MSKL,SOW-RSKL,SOW-TCH,SOW-DDG1,SOW-M-RLT,SOW-R-RLT,SOW-M-RND1,SOW-R-RND1,SOW-BLS,SOW-CHR1,SOW-SWF,SOW-RDAM,INJ-NT,INJ-HI,INJ-DC,INJ-DA,INJ-BI,INJ-IM"
     },
     {
       "unitTypeId": "CWB-WC",
@@ -9106,7 +9160,7 @@
       "scope": "U",
       "code": "CAM",
       "specialName": "Camouflage",
-      "description": "Each time this Unit is the primary target of a Ranged Combat attack and the Attacker is at least 6\" away, the Attacker's RSK is reduced by 1 (minimum 1). This is not cumulative",
+      "description": "Each time this Unit is the primary target of a Ranged Combat attack and the Attacker is at least 6\" away, the Attacker gets -1 SKL (minimum 1). This is not cumulative.",
       "offsetGP": 0
     },
     {
@@ -9114,7 +9168,7 @@
       "scope": "U",
       "code": "CLB",
       "specialName": "Clobber",
-      "description": "Each time this Unit performs the Melee Combat Action, targets get -1 ARM. This is not cumulative",
+      "description": "Each time this Unit performs the Melee Combat Action, targets get -1 ARM. This is not cumulative.",
       "offsetGP": 0
     },
     {
@@ -9138,7 +9192,7 @@
       "scope": "U",
       "code": "DDM",
       "specialName": "Deadly Demise",
-      "description": "When this Unit reaches 0 HIT, all Adjacent enemies take 1 Melee damage.",
+      "description": "When this Unit reaches 0 HIT, all Adjacent enemies take 1 Damage.",
       "offsetGP": 0
     },
     {
@@ -9146,7 +9200,7 @@
       "scope": "U",
       "code": "DEV",
       "specialName": "Devoted",
-      "description": "Each time a Squadmate within 2 Paces is the target of Ranged Combat, you may treat this Unit as the target instead.",
+      "description": "Each time a Squadmate within 4\" is the target of Ranged Combat, you may treat this Unit as the target instead.",
       "offsetGP": 0
     },
     {
@@ -9162,7 +9216,7 @@
       "scope": "U",
       "code": "DLS",
       "specialName": "Duellist",
-      "description": "Each time this unit is the target of a Melee Attack, the Attacker's MSK is reduced by 1 (minimum 1).",
+      "description": "Each time this Unit is the target of a Melee Attack, the Attacker gets -1 SKL (minimum 1). This is not cumulative.",
       "offsetGP": 0
     },
     {
@@ -9202,7 +9256,7 @@
       "scope": "U",
       "code": "INF",
       "specialName": "Infiltrator",
-      "description": "This Unit may deploy anywhere on the battlefield, at least 3 Paces away from enemy Units and objectives. If it cannot be deployed in this way, deploy it normally according to the mission briefing.",
+      "description": "This Unit may deploy anywhere on the battlefield, at least 6\" away from enemy Units and objectives. If it cannot be deployed in this way, deploy it normally according to the mission briefing.",
       "offsetGP": 0
     },
     {
@@ -9226,7 +9280,7 @@
       "scope": "U",
       "code": "LFD",
       "specialName": "Life Drain",
-      "description": "Each time this Unit performs the Melee Combat Action, for each Critical Success, it may choose to restore 1 HIT instead of dealing damage to the Target.",
+      "description": "Once per Turn, when this Unit performs the Melee Combat Action, it may recover 1 lost HIT instead of inflicting Damage with one Critical Strike.",
       "offsetGP": 0
     },
     {
@@ -9258,7 +9312,7 @@
       "scope": "U",
       "code": "REL",
       "specialName": "Relay Order",
-      "description": "This unit may spend 1 ACT to issue an order to a Squadmate in its Line of Sight. That Squadmate immediately performs a Free Basic Action, then this unit's activation is resumed.  This Unit cannot perform this action if this Unit is Adjacent to any enemy Units.",
+      "description": "This Unit may spend 1 ACT to issue an order to a Squadmate in its Line of Sight. That Squadmate immediately performs a Free Basic Action, then this Unit's activation is resumed.  This Unit cannot perform this action if this Unit is Adjacent to any enemy Units.",
       "offsetGP": 0
     },
     {
@@ -9274,7 +9328,7 @@
       "scope": "U",
       "code": "SPT",
       "specialName": "Spotter",
-      "description": "Each time this Unit's SquadMates target an enemy in Ranged combat, if this Unit has Line of Sight on that target, the target does not benefit from Cover.",
+      "description": "Each time this Unit's Squadmates target an enemy in Ranged combat, if this Unit has Line of Sight on that target, the target does not benefit from Cover.",
       "offsetGP": 0
     },
     {
@@ -9298,7 +9352,7 @@
       "scope": "U",
       "code": "TCH",
       "specialName": "Technician",
-      "description": "Each time this Unit performs a Mission action, it costs one less ACT. This means that the first time this Unit performs a Mission action in each of its Activations, it costs zero ACT. This is not cumulative.",
+      "description": "Each time this Unit performs a Mission action, it costs one less ACT. This is not cumulative.",
       "offsetGP": 0
     },
     {
@@ -9483,7 +9537,7 @@
       "userId": "pve",
       "email": null,
       "userName": "pve",
-      "password": "$2a$10$D6a2/oPoiUdyDIKbqnzKHujJHbi/1n5OjqaGp4yC9KkHSaNXNXI4a",
+      "password": "!",
       "createdAt": "2026-02-08T14:33:06.865Z",
       "eloRating": 1000
     },
@@ -9491,7 +9545,7 @@
       "userId": "ruinstars",
       "email": null,
       "userName": "Ruinstars",
-      "password": "$2a$10$32PZWzVjHlS1tztjVS5IieI/63wDIvS7NPQ/SLT0aSLA58OrMM3rO",
+      "password": "!",
       "createdAt": "2025-07-27T15:44:36.357Z",
       "eloRating": 1000
     }
