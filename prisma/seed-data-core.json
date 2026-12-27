@@ -9419,7 +9419,7 @@
       "code": "MIN_",
       "specialName": "Minimum Range _",
       "description": "This weapon's minimum range for target selection is _.",
-      "offsetGP": -1
+      "offsetGP": 0
     },
     {
       "specialId": "W-NCV",
