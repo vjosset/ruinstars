@@ -9,8 +9,9 @@ import Markdown from '../ui/Markdown'
 
 type WeaponTableProps = {
   weapons: GearPlain[]
-  MSK: number
-  RSK: number
+  /** SKL belongs to the unit: leave out MSK and RSK to list weapons without a SKL column */
+  MSK?: number
+  RSK?: number
   selectedGearIds?: string[]
   allSpecials: SpecialRule[]
   onToggleGear?: (gearId: string) => void
@@ -24,6 +25,7 @@ export default function WeaponTable({
   allSpecials,
   onToggleGear,
 }: WeaponTableProps) {
+  const showSKL = MSK !== undefined || RSK !== undefined
 
   // Sort the weapons
   weapons = weapons.sort((a, b) => {
@@ -46,7 +48,7 @@ export default function WeaponTable({
           <tr className="text-muted border-b border-border">
             <th className="text-left w-6/8"><h6>Weapons</h6></th>
             <th className="text-center w-1/8"><h6>ATT</h6></th>
-            <th className="text-center w-1/8"><h6>SKL</h6></th>
+            {showSKL && <th className="text-center w-1/8"><h6>SKL</h6></th>}
           </tr>
         </thead>
         <tbody>
@@ -92,7 +94,9 @@ export default function WeaponTable({
               </td>
               {/* Using leading-none to remove extra space between table rows */}
               <td className="text-center stat py-0.5"><h5 className="stat text-main leading-none">{gear.ATT ?? '-'}</h5></td>
-              <td className="text-center stat py-0.5"><h5 className="stat text-main leading-none">{gear.TYP === 'M' ? MSK : RSK}</h5></td>
+              {showSKL &&
+                <td className="text-center stat py-0.5"><h5 className="stat text-main leading-none">{gear.TYP === 'M' ? MSK : RSK}</h5></td>
+              }
             </tr>
           ))}
         </tbody>

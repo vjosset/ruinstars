@@ -1,6 +1,7 @@
 
 import { GAME } from '@/lib/config/game_config'
 import { generatePageMetadata } from '@/lib/utils/generateMetadata'
+import RulesBlankCards from './sections/rules-blankcards'
 import RulesSquadTypes from './sections/rules-squadtypes'
 
 export async function generateMetadata() {
@@ -36,6 +37,9 @@ export default async function RuleBookFactions() {
       <div className="rules px-3 max-w-7xl mx-auto">
         {/* Full SquadTypes for printed book */}
         <RulesSquadTypes />
+
+        {/* Blank unit cards to fill out by hand */}
+        <RulesBlankCards />
       </div>
     </>
   )

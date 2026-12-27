@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="text-foreground font-main">
         <ClientProviders session={session}>
           <NavBarTop />
-          <main className="pb-16 lg:pb-0">{children}</main>
+          <main className="pb-16 lg:pb-0 print:pb-0">{children}</main>
           <NewsPopup />
           <NavBarBottom />
           <div id="modal-root" />

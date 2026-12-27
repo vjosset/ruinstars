@@ -5,6 +5,10 @@ import UnitCard from '@/components/unit/UnitCard'
 import { FactionService, SpecialService, SquadTypeService } from '@/services'
 import { squadHasRealart } from '@/lib/utils/imageUrls'
 import Link from 'next/link'
+import RulesSharedCatalogue, { getChassisGroups, getRestriction, getUsualGP } from './rules-shared-catalogue'
+
+// Squad types whose units all share one long list of options, which doesn't fit on printed unit cards
+const SHARED_CATALOGUE_SQUAD_TYPES = ['CUS']
 
 export default async function RulesSquadTypes() {
   const factions = (await FactionService.getAllFactions()).filter((fa => fa.squadTypes.length > 0))
@@ -128,6 +132,9 @@ export default async function RulesSquadTypes() {
               return null
             }
 
+            const isSharedCatalogue = SHARED_CATALOGUE_SQUAD_TYPES.includes(squadType.squadTypeId)
+            const chassisGroups = isSharedCatalogue ? getChassisGroups(squadType.unitTypes) : []
+
             return (
               <div
                 key={squadType.squadTypeId}
@@ -158,17 +165,24 @@ export default async function RulesSquadTypes() {
                 <h3 className="font-heading text-main">
                   Unit Types
                 </h3>
-                <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                  {squadType.unitTypes.map((u) => (
-                    <UnitCard
-                      key={u.unitTypeId}
-                      seq={1}
-                      unit={u.toPlain()}
-                      isOwner={false}
-                      allSpecials={allSpecials.map((spec) => spec.toPlain())}
-                    />
-                  ))}
-                </div>
+                {isSharedCatalogue ? (
+                  <RulesSharedCatalogue
+                    unitTypes={squadType.unitTypes}
+                    allSpecials={allSpecials.map((spec) => spec.toPlain())}
+                  />
+                ) : (
+                  <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                    {squadType.unitTypes.map((u) => (
+                      <UnitCard
+                        key={u.unitTypeId}
+                        seq={1}
+                        unit={u.toPlain()}
+                        isOwner={false}
+                        allSpecials={allSpecials.map((spec) => spec.toPlain())}
+                      />
+                    ))}
+                  </div>
+                )}
 
                 {/* Show the distinct skills for units in this squadType, grouped by gear category */}
                 <div className="section twocols">
@@ -203,19 +217,41 @@ export default async function RulesSquadTypes() {
                     const sortedGroups = Array.from(groupedById.values())
                       .sort((a, b) => a.seq - b.seq)
 
-                    return sortedGroups.map(({ categoryName, skills }) => (
-                      <div key={categoryName}>
-                        <h4>{categoryName}</h4>
-                        <ul>
-                          {skills.map(skill => (
-                            <li key={`squadTypeSkill_${skill?.gearId}`} className="section">
-                              <strong>{skill?.gearName}</strong><br/>
-                              <Markdown className="text-sm text-muted" children={skill?.description ?? ''} />
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))
+                    // Without unit cards, this list is the only place to show costs and restrictions
+                    const getSkillNotes = (skill: typeof uniqueSkills[number], usualGP: number) => {
+                      if (!isSharedCatalogue) return ''
+                      return [
+                        skill.ACT ? `${skill.ACT} ACT` : '',
+                        skill.TO ? `${skill.TO} TO` : '',
+                        skill.GP !== usualGP ? `${skill.GP} GP` : '',
+                        getRestriction(skill.gearId, squadType.unitTypes, chassisGroups)
+                      ].filter(Boolean).join(', ')
+                    }
+
+                    return sortedGroups.map(({ categoryName, skills }) => {
+                      const usualGP = getUsualGP(skills)
+
+                      return (
+                        <div key={categoryName}>
+                          <h4>{categoryName}</h4>
+                          {isSharedCatalogue && usualGP > 0 &&
+                            <em className="text-sm text-muted">{usualGP} GP each unless noted</em>
+                          }
+                          <ul>
+                            {skills.map(skill => (
+                              <li key={`squadTypeSkill_${skill?.gearId}`} className="section">
+                                <strong>{skill.gearName}</strong>
+                                {getSkillNotes(skill, usualGP) &&
+                                  <span className="text-sm text-muted"> ({getSkillNotes(skill, usualGP)})</span>
+                                }
+                                <br/>
+                                <Markdown className="text-sm text-muted" children={skill?.description ?? ''} />
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )
+                    })
                   })()}
                 </div>
               </div>
