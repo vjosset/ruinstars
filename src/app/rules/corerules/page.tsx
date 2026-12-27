@@ -14,7 +14,6 @@ import RulesOutro from './sections/rules-outro'
 import RulesYourSquad from './sections/rules-yoursquad'
 import RulesQuickRef from './sections/rules-quickref'
 import PageBreak from '@/components/ui/PageBreak'
-import PageTitle from '@/components/ui/PageTitle'
 import RulesPlayingOnAGrid from './sections/rules-playingonagrid'
 import RulesBattlefield from './sections/rules-battlefield'
 
