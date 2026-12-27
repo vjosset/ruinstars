@@ -4,7 +4,7 @@ import RulesAnchors from '../../sections/rules-anchors'
 export default async function RulesBattlefield({ num }: {num?: number | null}) {
   return (
     <div className="section">
-      <h2 className="text-center py-3 font-title" id="combat">
+      <h2 className="text-center py-3 font-title" id="battlefield">
         {num && `${num}. `}The Battlefield
       </h2>
       <div className="twocols">

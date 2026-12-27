@@ -73,7 +73,10 @@ fix_pdf_urls() {
   out="$(mktemp --suffix=.pdf)"
 
   # Decompress to QDF (plain-text editable format)
-  if ! MSYS_NO_PATHCONV=1 "$QPDF_BIN" --qdf --object-streams=disable "$(native_path "$file")" "$(native_path "$qdf")" 2>/dev/null; then
+  # Exit code 3 = success with warnings (expected: Firefox writes duplicate anchor names).
+  local qdf_exit=0
+  MSYS_NO_PATHCONV=1 "$QPDF_BIN" --qdf --object-streams=disable "$(native_path "$file")" "$(native_path "$qdf")" 2>/dev/null || qdf_exit=$?
+  if [ $qdf_exit -ne 0 ] && [ $qdf_exit -ne 3 ]; then
     echo "    qpdf decompression failed, skipping URL fix."
     rm -f "$qdf" "$patched" "$out"
     return 1
@@ -85,7 +88,16 @@ fix_pdf_urls() {
     return 1
   fi
 
-  sed "$URL_SED" "$qdf" > "$patched"
+  # Firefox writes each in-document link twice at the same spot: an internal /Dest and a
+  # web URI. Turn the URI copy into an internal link too, so readers never open the browser.
+  # -b keeps sed from stripping CR bytes on Windows, which corrupts embedded fonts.
+  perl -0777 -pe '
+    BEGIN { binmode STDIN; binmode STDOUT }
+    my %dest;
+    while (m{/Dest /(\S+)\n  /F 4\n  /Rect \[([^\]]*)\]}g) { $dest{"$1|$2"} = 1 }
+    s{/S /URI\n    /Type /Action\n    /URI \([^)\n]*\#([^)\n]+)\)(\n  >>\n  /Border \[[^\]]*\]\n  /F 4\n  /Rect \[([^\]]*)\])}
+     {$dest{"$1|$3"} ? "/D /$1\n    /S /GoTo\n    /Type /Action$2" : $&}ge;
+  ' < "$qdf" | sed -b "$URL_SED" > "$patched"
 
   # Exit code 0 = clean success; 3 = success with warnings (expected: sed shifts
   # byte offsets in the QDF, invalidating the xref table, which qpdf reconstructs).

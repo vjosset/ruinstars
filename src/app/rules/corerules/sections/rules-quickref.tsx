@@ -244,43 +244,7 @@ export default async function RulesQuickRef() {
             <P>Spend 2&quot; of movement to reduce enemy ATT dice by 1. Max 1 AoO per unit per turn.</P>
           </Card>
 
-          {/* Row 3: Ranged Combat | Melee Combat */}
-          <Card>
-            <SH>Ranged Combat</SH>
-            <Steps items={[
-              { label: 'Select Target' },
-              { label: 'Roll ATT' },
-              { label: 'Roll ARM Saves', highlight: true },
-            ]} />
-            <P className="mb-1"><Br>Valid target must:</Br></P>
-            <P>· Not be Adjacent to Attacker or Squadmates</P>
-            <P>· Be within weapon range (RNGx)</P>
-            <P>· Be in Line of Sight</P>
-            <P className="mt-1">Cannot attack if Adjacent to any enemy.</P>
-            <Divider />
-            <table className="w-full border-collapse">
-              <thead>
-                <tr><TH>Roll Result</TH><TH>Effect</TH></tr>
-              </thead>
-              <tbody>
-                <LabelRow label="ATT roll 1" text="Critical Strike - 2 Damage" />
-                <LabelRow label="ARM roll 1" text="Critical Save - blocks 2 dmg OR blocks 1 dmg + free Dash Action" last />
-              </tbody>
-            </table>
-            <Divider />
-            <table className="w-full border-collapse">
-              <thead>
-                <tr><TH>Modifier</TH><TH>Effect</TH></tr>
-              </thead>
-              <tbody>
-                <LabelRow label="Cover"       text="Target may re-roll 1 Armor Save" />
-                <LabelRow label="High Ground" text='Attacker 4"+ higher: target loses Cover' last />
-              </tbody>
-            </table>
-            <Divider />
-            <p className="text-xs text-muted">Cover applies only if terrain is within 1&quot; of target.</p>
-          </Card>
-
+          {/* Row 3: Melee Combat | Ranged Combat */}
           <Card>
             <SH>Melee Combat</SH>
             <Steps items={[
@@ -309,6 +273,43 @@ export default async function RulesQuickRef() {
                 <LabelRow label="Defender side" text="Per squadmate Adjacent to target: re-roll 1 Save die" last />
               </tbody>
             </table>
+          </Card>
+
+          <Card>
+            <SH>Ranged Combat</SH>
+            <Steps items={[
+              { label: 'Select Target' },
+              { label: 'Roll ATT' },
+              { label: 'Roll ARM Saves', highlight: true },
+            ]} />
+            <P className="mb-1"><Br>Valid target must:</Br></P>
+            <P>· Not be Adjacent to Attacker or Squadmates</P>
+            <P>· Be within weapon range (RNGx)</P>
+            <P>· Be at or beyond minimum range (MINx), if any</P>
+            <P>· Be in Line of Sight</P>
+            <P className="mt-1">Cannot attack if Adjacent to any enemy.</P>
+            <Divider />
+            <table className="w-full border-collapse">
+              <thead>
+                <tr><TH>Roll Result</TH><TH>Effect</TH></tr>
+              </thead>
+              <tbody>
+                <LabelRow label="ATT roll 1" text="Critical Strike - 2 Damage" />
+                <LabelRow label="ARM roll 1" text="Critical Save - blocks 2 dmg OR blocks 1 dmg + free Dash Action" last />
+              </tbody>
+            </table>
+            <Divider />
+            <table className="w-full border-collapse">
+              <thead>
+                <tr><TH>Modifier</TH><TH>Effect</TH></tr>
+              </thead>
+              <tbody>
+                <LabelRow label="Cover"       text="Target may re-roll 1 Armor Save" />
+                <LabelRow label="High Ground" text='Attacker 4"+ higher: target loses Cover' last />
+              </tbody>
+            </table>
+            <Divider />
+            <p className="text-xs text-muted">Cover applies only if terrain is within 1&quot; of target.</p>
           </Card>
 
           {/* Row 4: Damage outside of combat */}

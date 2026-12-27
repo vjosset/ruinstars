@@ -26,8 +26,8 @@ export default async function RulesActions({ num }: {num?: number | null}) {
             */}
             <tr><th>Move</th><td className="text-center">1</td><td>The Unit <a className="underline" href="#movement">moves</a> up to 6".</td></tr>
             <tr><th>Dash</th><td className="text-center">1</td><td>The Unit moves up to 2". This movement follows the same rules as a <a className="underline" href="#movement">normal Move</a>.</td></tr>
-            <tr><th>Ranged Combat</th><td className="text-center">1</td><td>The Unit makes a Ranged attack against a valid target. See <a className="underline" href="#combat">Ranged Combat</a>.</td></tr>
-            <tr><th>Melee Combat</th><td className="text-center">1</td><td>The Unit makes a Melee attack against an Adjacent target. See <a className="underline" href="#combat">Melee Combat</a>.</td></tr>
+            <tr><th>Melee Combat</th><td className="text-center">1</td><td>The Unit makes a Melee attack against an Adjacent target. See <a className="underline" href="#melee-combat">Melee Combat</a>.</td></tr>
+            <tr><th>Ranged Combat</th><td className="text-center">1</td><td>The Unit makes a Ranged attack against a valid target. See <a className="underline" href="#ranged-combat">Ranged Combat</a>.</td></tr>
             <tr><th>Pick Up</th><td className="text-center">1</td><td>The Unit picks up an Adjacent marker or token it controls.</td></tr>
             <tr><th>Drop</th><td className="text-center">1</td><td>The Unit drops a marker or token it is carrying in a position Adjacent to the Unit.</td></tr>
             <tr><th>Give</th><td className="text-center">1</td><td>The Unit passes a marker or token it is carrying to an Adjacent Squadmate it controls.</td></tr>

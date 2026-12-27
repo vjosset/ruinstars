@@ -75,7 +75,6 @@ export default async function CoreRules() {
         <RulesFirstMission num={11} />
 
         <PageBreak />
-        <PageTitle>Quick Reference</PageTitle>
         <RulesQuickRef />
         
         <RulesOutro />

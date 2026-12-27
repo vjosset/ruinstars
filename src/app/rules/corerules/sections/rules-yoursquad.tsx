@@ -79,7 +79,9 @@ export default async function RulesYourSquad({ num }: {num?: number | null}) {
         </div>
       </div>
 
-      <h3>Factions</h3>
-      <FactionList />
+      <div className="section">
+        <h3>Factions</h3>
+        <FactionList />
+      </div>
     </div>
   )}
