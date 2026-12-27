@@ -106,6 +106,32 @@ export default async function RulesCombat({ num }: {num?: number | null}) {
           </div>
         </div>
       </div>
+
+      <div className="section">
+        <h4 id="damage-outside-of-combat">Damage Outside of Combat</h4>
+          <div className="section twocols">
+          Some skills and effects inflict Damage without a Combat action.
+          The affected Unit or Item rolls one Armor Save for each point of Damage.
+
+          <ul>
+            <li>A successful Save blocks 1 point of Damage. A Critical Save blocks 2.</li>
+            <li>A roll of 6 is always a failure.</li>
+            <li>Each unsaved point of Damage causes the loss of 1 HIT.</li>
+          </ul>
+
+          The type of Damage determines which skills can be used to re-roll these Saves:
+
+          <ul>
+            <li>Ranged Damage: skills that apply to Ranged Combat (e.g. Dodge).</li>
+            <li>Melee Damage: skills that apply to Melee Combat (e.g. Tough).</li>
+            <li>Damage (no type): neither.</li>
+          </ul>
+
+          Cover, Support, Retaliate, Pushback and Sidestep do not apply.<br/>
+          If an effect causes a Unit to lose <code>HIT</code> instead of taking Damage, it cannot roll Armor Saves.
+        </div>
+      </div>
+      
       <div className="section twocols">
         <div className="section">
           <h3>Melee Combat</h3>

@@ -148,7 +148,7 @@ export default async function RulesQuickRef() {
     <div className="section" id="quick-reference">
       <div className="grid grid-cols-3 gap-2">
 
-        {/* ── Left 2/3: 4 rows ─────────────────────────────── */}
+        {/* ── Left 2/3: 5 rows ─────────────────────────────── */}
         <div className="col-span-2 grid grid-cols-2 gap-2">
 
           {/* Row 1: Game Cycle | Tactical Orders */}
@@ -311,7 +311,15 @@ export default async function RulesQuickRef() {
             </table>
           </Card>
 
-          {/* Row 4: Anchors diagram + reference */}
+          {/* Row 4: Damage outside of combat */}
+          <Card className="col-span-2">
+            <p className="text-xs">
+              <Br>Damage outside of Combat:</Br> Roll 1 Armor Save per point.{' '}
+              <Hi>Ranged Damage</Hi>: Dodge applies. <Hi>Melee Damage</Hi>: Tough applies. <Hi>No type</Hi>: neither.
+            </p>
+          </Card>
+
+          {/* Row 5: Anchors diagram + reference */}
           <Card className="col-span-2">
             <SH>Anchors - 2&apos; × 2&apos; Battlefield (Standard)</SH>
             <div className="flex gap-4 items-start">
